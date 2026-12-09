@@ -1,0 +1,13 @@
+{
+  "name": "arcade-highscores",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shared high-score API (Cloudflare Worker + D1) for jeffehobbs arcade games",
+  "scripts": {
+    "dev": "npx --yes wrangler dev",
+    "deploy": "npx --yes wrangler deploy",
+    "db:create": "npx --yes wrangler d1 create arcade-highscores",
+    "db:migrate": "npx --yes wrangler d1 execute arcade-highscores --remote --file=./schema.sql",
+    "db:migrate:local": "npx --yes wrangler d1 execute arcade-highscores --local --file=./schema.sql"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  // Shared high-score API for the arcade games (tetris, 2048, bejewel).
+  // Docs: https://developers.cloudflare.com/workers/
+  "name": "arcade-highscores",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-09",
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "arcade-highscores",
+      "database_id": "d9f39377-dd95-4f4c-b730-752736b4dd10"
+    }
+  ]
+}

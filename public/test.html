@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>highscores.js — test bench</title>
+  <style>
+    body { font-family: monospace; background: #111; color: #eee; padding: 24px; max-width: 640px; margin: 0 auto; }
+    h1 { font-size: 18px; }
+    button { font-family: inherit; font-size: 14px; background: #222; color: #ffd028; border: 1px solid #444; border-radius: 6px; padding: 10px 14px; margin: 4px; cursor: pointer; }
+    button:hover { background: #2a2a2a; }
+    input { font-family: inherit; background: #222; color: #eee; border: 1px solid #444; border-radius: 6px; padding: 8px; width: 320px; }
+    p { color: #999; line-height: 1.6; }
+    code { color: #ffd028; }
+  </style>
+</head>
+<body>
+  <h1>highscores.js — test bench</h1>
+  <p>
+    API base override: <input id="api" placeholder="blank = production default">
+    <button id="setapi">Apply</button><br>
+    Local testing: run <code>npx wrangler dev</code> and type
+    <code>http://127.0.0.1:8787</code>, then apply.
+  </p>
+  <p>Buttons simulate a game over with the given score:</p>
+  <div id="buttons"></div>
+  <p>Direct board:</p>
+  <button id="board-tetris">Show board: tetris</button>
+  <button id="board-2048">Show board: 2048</button>
+
+  <script src="./highscores.js"></script>
+  <script>
+    document.getElementById('setapi').addEventListener('click', function () {
+      var v = document.getElementById('api').value.trim();
+      if (v) window.HIGHSCORES_API = v; else delete window.HIGHSCORES_API;
+      alert('API base: ' + (window.HIGHSCORES_API || '(production default)'));
+    });
+
+    var cases = [
+      ['tetris', 12345],
+      ['tetris', 90],
+      ['2048', 4096],
+      ['bejewel', 1500],
+    ];
+    var wrap = document.getElementById('buttons');
+    cases.forEach(function (c) {
+      var b = document.createElement('button');
+      b.textContent = c[0] + ' · ' + c[1].toLocaleString('en-US');
+      b.addEventListener('click', function () { window.HighScores.check(c[0], c[1]); });
+      wrap.appendChild(b);
+    });
+
+    document.getElementById('board-tetris').addEventListener('click', function () { window.HighScores.showBoard('tetris'); });
+    document.getElementById('board-2048').addEventListener('click', function () { window.HighScores.showBoard('2048'); });
+  </script>
+</body>
+</html>
