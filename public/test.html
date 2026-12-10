@@ -28,6 +28,12 @@
   <button id="board-tetris">Show board: tetris</button>
   <button id="board-2048">Show board: 2048</button>
 
+  <p>Attract mode (carousel — the scores slide only appears for games with scores):</p>
+  <button id="attract-gala">Attract: gala (has a score)</button>
+  <button id="attract-tetris">Attract: tetris (empty board)</button>
+  <button id="attract-stop">Stop attract</button>
+  <p><button id="arm-first-input">Arm onFirstInput (then press any key — page title changes)</button></p>
+
   <script src="./highscores.js"></script>
   <script>
     document.getElementById('setapi').addEventListener('click', function () {
@@ -52,6 +58,28 @@
 
     document.getElementById('board-tetris').addEventListener('click', function () { window.HighScores.showBoard('tetris'); });
     document.getElementById('board-2048').addEventListener('click', function () { window.HighScores.showBoard('2048'); });
+
+    document.getElementById('attract-gala').addEventListener('click', function () {
+      window.HighScores.attract('gala', {
+        rules: ['FLY THE LAST SHIP', 'SHOOT THE SWARM', 'ARROWS TO MOVE · SPACE TO FIRE', 'SURVIVE THE WAVES'],
+        tagline: 'GALACTIC DEFENSE',
+        prompt: 'PRESS START',
+      });
+    });
+    document.getElementById('attract-tetris').addEventListener('click', function () {
+      window.HighScores.attract('tetris', {
+        rules: ['STACK THE BLOCKS', 'CLEAR LINES TO SCORE', 'ARROWS MOVE · UP ROTATE · SPACE DROP'],
+        prompt: 'INSERT COIN',
+      });
+    });
+    document.getElementById('attract-stop').addEventListener('click', function () {
+      window.HighScores.attractStop();
+    });
+    document.getElementById('arm-first-input').addEventListener('click', function () {
+      window.HighScores.onFirstInput(function (e) {
+        document.title = 'FIRST-INPUT:' + e.type;
+      });
+    });
   </script>
 </body>
 </html>
